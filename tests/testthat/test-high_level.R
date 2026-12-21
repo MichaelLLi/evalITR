@@ -39,5 +39,11 @@ test_that("Sample Splitting Works", {
   # evaluate ITR
   est <- evaluate_itr(fit)
   expect_no_error(evaluate_itr(fit))
+
+  # GATE intervals: lower below upper, 95% normal interval
+  gate <- summary(est)$GATE
+  expect_true(all(gate$lower < gate$upper))
+  expect_equal(gate$upper - gate$estimate, qnorm(0.975) * gate$std.deviation)
+  expect_equal(gate$estimate - gate$lower, qnorm(0.975) * gate$std.deviation)
 })
 
